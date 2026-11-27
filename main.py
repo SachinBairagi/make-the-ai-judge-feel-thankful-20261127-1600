@@ -23,6 +23,13 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
+    with open("/output/entry.txt", "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != TEXT:
+        raise SystemExit(
+            "entry.txt on disk does not match the intended text "
+            f"(wrote {len(TEXT)} chars, read back {len(written)})"
+        )
 
 
 if __name__ == "__main__":
